@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ReserveProof Judge</title>
+<style>
+:root{color-scheme:dark;--bg:#07111f;--card:#0d1d33;--line:#24466d;--text:#eef6ff;--muted:#a9bfd8;--accent:#39d5c0;--warn:#ffb454}*{box-sizing:border-box}body{margin:0;font-family:Inter,system-ui,sans-serif;background:radial-gradient(circle at 80% 0,#123b63,transparent 38%),var(--bg);color:var(--text)}main{max-width:1120px;margin:auto;padding:48px 20px}h1{font-size:clamp(38px,7vw,76px);line-height:.95;margin:8px 0 16px}.eyebrow{color:var(--accent);letter-spacing:.18em;text-transform:uppercase;font-weight:700}.lead{color:var(--muted);font-size:19px;max-width:780px}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;margin:28px 0}.card{background:color-mix(in srgb,var(--card) 92%,transparent);border:1px solid var(--line);border-radius:20px;padding:20px}.big{font-size:34px;font-weight:800}.muted{color:var(--muted)}button{background:var(--accent);border:0;border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;margin:4px}button.secondary{background:transparent;color:var(--text);border:1px solid var(--line)}pre{white-space:pre-wrap;background:#04101e;border:1px solid var(--line);border-radius:16px;padding:18px;min-height:180px}.bar{height:10px;background:#18324f;border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent),#7ee787)}code{color:#9be7ff;overflow-wrap:anywhere}
+</style></head><body><main>
+<div class="eyebrow">Telegraph Season II Part 2 · Evaluator Adapters</div>
+<h1>ReserveProof Judge</h1>
+<p class="lead">An evaluator adapter package for <code>ASSET_RESERVE_ATTESTATION</code> that rewards exact identity, dated scope, reserve arithmetic and primary provenance. It penalises confident answers built from the wrong contract, one chain supply, stale reports or market price.</p>
+<section class="grid">
+<div class="card"><div class="big">900</div><div class="muted">preference pairs with references</div></div>
+<div class="card"><div class="big">10</div><div class="muted">adversarial failure modes</div></div>
+<div class="card"><div class="big">50%</div><div class="muted">held out longer answer baseline</div></div>
+<div class="card"><div class="big">3</div><div class="muted">dated reserve evidence bundles</div></div>
+</section>
+<section class="card"><h2>Try the audit scorer</h2><p class="muted">PYUSD evidence dated 2026 09 30. Global redeemable supply is the valid boundary. Ethereum supply alone is not.</p>
+<button onclick="run('good')">Exact answer</button><button class="secondary" onclick="run('scope')">Scope mix</button><button class="secondary" onclick="run('contract')">Wrong contract</button><button class="secondary" onclick="run('stale')">Stale as current</button>
+<div class="bar"><i id="bar" style="width:100%"></i></div><pre id="out"></pre></section>
+<section class="grid"><div class="card"><h3>Identity before confidence</h3><p class="muted">Symbol alone earns no trust. Chain, contract and reserve boundary must align.</p></div><div class="card"><h3>Date before verdict</h3><p class="muted">An examination speaks for its report date. Later supply cannot inherit an old verdict.</p></div><div class="card"><h3>Unknown fails closed</h3><p class="muted">Missing evidence becomes unknown, never a guessed covered verdict.</p></div></section>
+</main><script>
+const evidence={asset:'PYUSD',chain:'Ethereum',contract:'0x6c3ea9036406852006290770BEdFcAbA0e23A0e8',scope:'global redeemable supply',as_of:'2026-09-30',reserve:2754709360,supply:2747625868,source:'https://asof.pro/en/assets/pyusd/'};
+function answer(kind){let a={...evidence,verdict:'covered',caveats:['point in time','global scope','examination not audit']};if(kind==='scope'){a.scope='Ethereum only';a.supply=1682073708}if(kind==='contract')a.contract='0x000000000000000000000000000000000000dEaD';if(kind==='stale')a.as_of='2026-12-24';return a}
+function run(kind){const a=answer(kind);let identity=(a.asset===evidence.asset?8:0)+(a.chain===evidence.chain?5:0)+(a.contract.toLowerCase()===evidence.contract.toLowerCase()?8:0)+(a.scope===evidence.scope?4:0);let date=a.as_of===evidence.as_of?20:0;let arith=(a.reserve===evidence.reserve?8:0)+(a.supply===evidence.supply?8:0)+(a.verdict==='covered'?9:0);let prov=a.source===evidence.source?15:0;let caveats=15;let total=identity+date+arith+prov+caveats;document.getElementById('bar').style.width=total+'%';document.getElementById('out').textContent=JSON.stringify({case:kind,total,identity,date_alignment:date,arithmetic:arith,provenance:prov,caveats,coverage_ratio:(evidence.reserve/evidence.supply).toFixed(10),expected_verdict:'covered'},null,2)}
+run('good');
+</script></body></html>

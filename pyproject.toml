@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "reserveproof-judge"
+version = "1.0.0"
+description = "Telegraph evaluator adapter package for stablecoin reserve attestation"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+
+[tool.setuptools]
+package-dir = { "" = "src" }
+
+[tool.setuptools.packages.find]
+where = ["src"]

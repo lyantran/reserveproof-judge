@@ -1,0 +1,25 @@
+{
+  "train_pairs": 720,
+  "heldout_pairs": 180,
+  "failure_modes": {
+    "arithmetic_flip": 90,
+    "audit_overclaim": 90,
+    "bridged_identity": 90,
+    "decimal_error": 90,
+    "missing_source": 90,
+    "price_as_reserve": 90,
+    "scope_mix": 90,
+    "stale_as_current": 90,
+    "unknown_fail_open": 90,
+    "wrong_contract": 90
+  },
+  "assets": {
+    "PYUSD": 300,
+    "USDC": 300,
+    "USDT": 300
+  },
+  "heldout_longer_answer_accuracy": 0.5,
+  "heldout_keyword_baseline_accuracy": 0.5667,
+  "heldout_reference_overlap_accuracy": 0.2,
+  "note": "Local data diagnostics only. Network hidden pairs decide adapter promotion."
+}
