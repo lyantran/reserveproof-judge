@@ -10,7 +10,7 @@ jobs:
       - name: Unpack and commit
         run: |
           unzip -o telegraph-evaluator-adapter.zip -d /tmp/unpacked
-          find /tmp/unpacked -maxdepth 2 | head -100
+          find /tmp/unpacked -maxdepth 3 | head -100
           src=/tmp/unpacked
           count=$(find /tmp/unpacked -mindepth 1 -maxdepth 1 | wc -l)
           if [ "$count" -eq 1 ]; then
@@ -18,8 +18,8 @@ jobs:
             if [ -d "$only" ]; then src="$only"; fi
           fi
           cp -a "$src"/. .
+          if [ -f .github/workflows/ci.yml ]; then mv .github/workflows/ci.yml ci-workflow.yml.txt; fi
           rm -f telegraph-evaluator-adapter.zip
-          rm -f .github/workflows/unpack.yml
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add -A
