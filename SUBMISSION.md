@@ -42,3 +42,9 @@ ReserveProof Judge measures whether a reserve answer aligns identity, contract, 
 ## Honest limitations
 
 The local package has not yet produced a trained safetensors delta, has not been registered, has no canonical status and has no hidden pair result. Local diagnostics prove data balance only. Network qualification depends on the official hidden competition and reviewer testing.
+
+## Published links and MCP evidence (updated 25 December 2026)
+
+* Public repository: https://github.com/lyantran/reserveproof-judge
+* Live demo (GitHub Pages): https://lyantran.github.io/reserveproof-judge/demo/
+* Telegraph MCP was run on 25 December 2026 with the request "What is the current depeg risk for the major stablecoins USDC and USDT?" The run cost 0.11 in test credit, consulted 7 providers, and returned low depeg risk for both USDC and USDT. This real MCP run informed the stablecoin reserve-attestation evaluation material in this submission.
